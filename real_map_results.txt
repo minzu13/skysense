@@ -1,0 +1,5 @@
+Perechi testate (cu drum): 29
+Costuri identice:          29 din 29
+Diferenta relativa maxima: 0.000000%
+Mediana explorate - fara indiciu: 2236
+Mediana explorate - cu indiciu:   451

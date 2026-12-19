@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>SkySense - prototip</title>
+<style>
+  body { background:#0f1419; color:#e6edf3; font-family:Segoe UI,Arial,sans-serif;
+         max-width:720px; margin:30px auto; padding:0 16px; }
+  h1 { font-size:22px; }
+  svg { width:100%; background:#161c24; border-radius:10px; }
+  .row { margin:16px 0; }
+  input[type=range] { width:100%; }
+  .note { color:#8b98a5; font-size:13px; }
+</style>
+</head>
+<body>
+<h1>SkySense: prototip</h1>
+<p class="note">Valorile de pe harta sunt INVENTATE, doar pentru a intelege mecanismul.</p>
+
+<svg viewBox="0 0 600 300">
+  <line id="eB1" x1="60"  y1="150" x2="300" y2="50"  stroke-width="6"/>
+  <line id="eB2" x1="300" y1="50"  x2="540" y2="150" stroke-width="6"/>
+  <line id="eC1" x1="60"  y1="150" x2="300" y2="250" stroke-width="6"/>
+  <line id="eC2" x1="300" y1="250" x2="540" y2="150" stroke-width="6"/>
+  <g fill="#e6edf3" font-size="16" text-anchor="middle">
+    <circle cx="60" cy="150" r="12"/><text x="60" y="185">A</text>
+    <circle cx="540" cy="150" r="12"/><text x="540" y="185">D</text>
+    <text x="300" y="30">prin B: scurt, fierbinte</text>
+    <text x="300" y="285">prin C: lung, la umbra</text>
+  </g>
+</svg>
+
+<div class="row">
+  Greutatea caldurii: <b id="wLabel">0</b>
+  <input id="w" type="range" min="0" max="5" step="0.1" value="0">
+</div>
+<div id="out"></div>
+
+<script>
+// (timp in secunde, intensitate caldura 0..1) per strada. Valori inventate.
+const viaB = [[100, 0.9], [100, 0.9]];
+const viaC = [[150, 0.1], [150, 0.1]];
+
+// cost strada = timp + greutate_caldura * (intensitate * timp)
+function routeCost(edges, w) {
+  return edges.reduce((sum, [t, h]) => sum + t + w * h * t, 0);
+}
+
+function update() {
+  const w = parseFloat(document.getElementById("w").value);
+  document.getElementById("wLabel").textContent = w.toFixed(1);
+  const cB = routeCost(viaB, w), cC = routeCost(viaC, w);
+  const bWins = cB <= cC;
+  const win = "#3fb950", lose = "#586069";
+  for (const id of ["eB1", "eB2"]) document.getElementById(id).setAttribute("stroke", bWins ? win : lose);
+  for (const id of ["eC1", "eC2"]) document.getElementById(id).setAttribute("stroke", bWins ? lose : win);
+  document.getElementById("out").innerHTML =
+    `Cost prin B: <b>${cB.toFixed(0)}</b> &nbsp; | &nbsp; Cost prin C: <b>${cC.toFixed(0)}</b><br>` +
+    `Drum ales (verde): <b>${bWins ? "prin B (cel mai rapid)" : "prin C (cel mai racoros)"}</b>`;
+}
+document.getElementById("w").addEventListener("input", update);
+update();
+</script>
+</body>
+</html>

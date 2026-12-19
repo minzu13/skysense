@@ -1,0 +1,20 @@
+
+Grila 20x20 = 400 noduri, 50 perechi aleatoare
+metoda                        mediana explorate   mediana timp (ms)
+Fara indiciu (Dijkstra)                     222                0.39
+Indiciu 'linie dreapta'                      72                0.21
+Indiciu 'ca taxiul'                          52                0.14
+
+Grila 40x40 = 1600 noduri, 50 perechi aleatoare
+metoda                        mediana explorate   mediana timp (ms)
+Fara indiciu (Dijkstra)                     749                1.40
+Indiciu 'linie dreapta'                     304                0.91
+Indiciu 'ca taxiul'                         234                0.63
+
+Grila 80x80 = 6400 noduri, 50 perechi aleatoare
+metoda                        mediana explorate   mediana timp (ms)
+Fara indiciu (Dijkstra)                    2702                5.98
+Indiciu 'linie dreapta'                     830                3.02
+Indiciu 'ca taxiul'                         628                2.07
+
+Toate costurile au fost identice.
